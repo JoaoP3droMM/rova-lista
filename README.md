@@ -13,13 +13,12 @@ Só publicadores de **conteúdo próprio, livre ou de domínio público**, com a
 catálogo. Cada publicador assina o próprio catálogo com a chave dele; estar na lista não faz o Rova
 aceitar um catálogo com assinatura errada.
 
-## Como mudar a lista
+## De onde vem a lista
 
-1. Edite `publicadores.json` e **aumente `sequence`** (o Rova recusa lista com número menor que a que já
-   aceitou, e a assinatura daqui recusa número igual: é o que impede trazer de volta uma lista antiga).
-2. Para revogar, marque `"revoked": true` no publicador ou na chave dele; não apague a entrada.
-3. Ao enviar para `main`, o workflow **Assinar a lista** assina com o segredo `ROVA_RELEASE_KEY` e grava
-   `publicadores.json.sig`.
+Não edite aqui. A lista é mantida no repositório do Rova (`distribuicao/publicadores.json`), onde fica a
+chave do Release: um workflow de lá assina e envia `publicadores.json` e `publicadores.json.sig` para cá.
+Para mudar (acrescentar, trocar chave ou revogar), a `sequence` sobe e a revogação é `"revoked": true`,
+sem apagar a entrada.
 
 O raw do GitHub guarda cópias por alguns minutos: logo depois de uma mudança, o Rova pode ver a lista e a
 assinatura de versões diferentes, recusar e manter a anterior até a próxima sincronização.
